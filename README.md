@@ -1,26 +1,26 @@
 <p align="center">
-  <img src="assets/dex-logo-dark.svg" alt="Logo de dexin" width="160">
+  <img src="assets/dex-logo-dark.svg" alt="dexin logo" width="160">
 </p>
  
 <p align="center">
-  Buscador de archivos <b>100% local</b> y open source, escrito en Rust.
+  <b>100% local</b> and open source file search engine, written in Rust.
 </p>
  
 ---
  
-## Sobre el proyecto
+## About the project
  
-**dexin** (comando `dex`) indexa tus carpetas y te permite buscar dentro de tus archivos desde la terminal. Todo se ejecuta en tu equipo: sin cuentas, sin servidores y sin enviar datos a la nube.
+**dexin** (command `dex`) indexes your folders and lets you search inside your files from the terminal. Everything runs on your machine: no accounts, no servers, and no data sent to the cloud.
  
-El objetivo es encontrar el **archivo exacto** que buscas, incluso cuando tienes muchos documentos parecidos, como contratos de distintos clientes.
+The goal is to find the **exact file** you are looking for, even when you have many similar documents, such as contracts from different clients.
  
-## Tecnología
+## Tech stack
  
-- **[Rust](https://www.rust-lang.org)**: lenguaje del proyecto.
-- **[tantivy](https://github.com/quickwit-oss/tantivy)**: motor de búsqueda de texto para indexar y encontrar candidatos.
-- **[d3](https://ollama.com/library/d3)** (mediante [Ollama](https://ollama.com)): modelo de decisión, que elige el archivo exacto entre los candidatos de tantivy.
-- **[clap](https://github.com/clap-rs/clap)**: interfaz de línea de comandos.
+- **[Rust](https://www.rust-lang.org)**: the project's language.
+- **[tantivy](https://github.com/quickwit-oss/tantivy)**: full-text search engine used to index files and find candidates.
+- **[d3](https://ollama.com/library/d3)** (via [Ollama](https://ollama.com)): decision model that picks the exact file among tantivy's candidates.
+- **[clap](https://github.com/clap-rs/clap)**: command-line interface.
  
-## Licencia
+## License
  
-MIT o Apache-2.0, a tu elección.
+MIT
