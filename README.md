@@ -18,7 +18,7 @@ El objetivo es encontrar el **archivo exacto** que buscas, incluso cuando tienes
  
 - **[Rust](https://www.rust-lang.org)**: lenguaje del proyecto.
 - **[tantivy](https://github.com/quickwit-oss/tantivy)**: motor de búsqueda de texto para indexar y encontrar candidatos.
-- **[d3](https://ollama.com/library/d3)** (con [Ollama](https://ollama.com)): modelo de decisión, opcional, que elige el archivo exacto entre los candidatos de tantivy.
+- **[d3](https://ollama.com/library/d3)** (mediante [Ollama](https://ollama.com)): modelo de decisión, que elige el archivo exacto entre los candidatos de tantivy.
 - **[clap](https://github.com/clap-rs/clap)**: interfaz de línea de comandos.
  
 ## Licencia
