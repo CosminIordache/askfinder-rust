@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="askfinder">
+  <title>askfinder</title>
+  <defs>
+    <linearGradient id="rust" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="210" y2="215">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect width="256" height="256" rx="58" fill="#17171C"/>
+    <g transform="translate(6 0)">
+    <path d="M66,76 L128,128 L66,180" fill="none" stroke="url(#rust)" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="186.0" y1="108.0" x2="186.0" y2="52.0" stroke="#F4EDE4" stroke-width="12" stroke-linecap="round"/><line x1="210.2" y1="94.0" x2="161.8" y2="66.0" stroke="#F4EDE4" stroke-width="12" stroke-linecap="round"/><line x1="161.8" y1="94.0" x2="210.2" y2="66.0" stroke="#F4EDE4" stroke-width="12" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

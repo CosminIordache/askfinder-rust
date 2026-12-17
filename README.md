@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/dex-logo-dark.svg" alt="dexin logo" width="160">
+  <img src="assets/askfinder-logo-dark.svg" alt="askfinder logo" width="160">
 </p>
  
 <p align="center">
@@ -10,7 +10,7 @@
  
 ## About the project
  
-**dexin** (command `dex`) indexes your folders and lets you search inside your files from the terminal. Everything runs on your machine: no accounts, no servers, and no data sent to the cloud.
+**askfinder** (command `askf`) indexes your folders and lets you search inside your files from the terminal. Everything runs on your machine: no accounts, no servers, and no data sent to the cloud.
  
 The goal is to find the **exact file** you are looking for, even when you have many similar documents, such as contracts from different clients.
  
