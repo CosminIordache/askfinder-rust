@@ -21,6 +21,24 @@ The goal is to find the **exact file** you are looking for, even when you have m
 - **[d3](https://ollama.com/library/d3)** (via [Ollama](https://ollama.com)): decision model that picks the exact file among tantivy's candidates.
 - **[clap](https://github.com/clap-rs/clap)**: command-line interface.
  
+## Architecture
+
+```text
+src/
+├── main.rs          # Entry point: parses the CLI and runs the command
+└── cli/             # Command-line layer (clap)
+    ├── mod.rs       # `Cli` definition and subcommands
+    ├── index.rs     # `askf index <path>`
+    └── search.rs    # `askf search <query> [-l <limit>]`
+```
+
+## Usage
+
+```sh
+askf index ~/Documents
+askf search "contract with client X" --limit 10
+```
+
 ## License
  
 MIT
