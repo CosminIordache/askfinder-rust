@@ -3,6 +3,7 @@ name = "askfinder-cli"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository = "https://github.com/CosminIordache/askfinder-rust"
 
 [[bin]]
 name = "askf"
