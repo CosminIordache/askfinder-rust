@@ -18,7 +18,6 @@ The goal is to find the **exact file** you are looking for, even when you have m
  
 - **[Rust](https://www.rust-lang.org)**: the project's language.
 - **[tantivy](https://github.com/quickwit-oss/tantivy)**: full-text search engine used to index files and find candidates.
-- **[d3](https://ollama.com/library/d3)** (via [Ollama](https://ollama.com)): decision model that picks the exact file among tantivy's candidates.
 - **[clap](https://github.com/clap-rs/clap)**: command-line interface.
  
 ## Architecture
@@ -53,8 +52,6 @@ crates/
 - **Remove:** `remove` deletes the folder from SQLite and every document with that `folder` value from tantivy. Other folders are not touched.
 - **Search:** `search` parses the query against `name` and returns the best matches with their paths.
 
-The index is stored apart from the database. If its schema changes, `open_or_create` detects it, rebuilds the index, and the commands reindex every saved folder.
-
 ## Usage
 
 ```sh
@@ -72,15 +69,6 @@ askf works with folders. You add a folder with `index`, and askf indexes every `
 **`askf search <query> [--limit <n>]`** searches file names and prints each match as `name<TAB>path`. The limit defaults to 10. Matching works on whole words and ignores case and accents: `informe` finds `Informé_Final.pdf`, but `info` does not. A query with several words returns the files that match any of them, ranked by relevance.
 
 **`askf remove <path>`** removes the folder from the saved list and deletes its files from the index. Subfolders that were saved on their own stay in the index. You can remove a folder that no longer exists on disk by passing the same path.
-
-### Where the data lives
-
-askf stores its data in `~/.local/share/askfinder/`, or in `$XDG_DATA_HOME/askfinder/` if that variable is set:
-
-- `askfinder.db`: the list of saved folders (SQLite).
-- `index/`: the search index (tantivy).
-
-If a new version changes the index format, askf rebuilds the index automatically from the saved folders the next time it runs.
 
 ## License
  
