@@ -1,0 +1,11 @@
+[package]
+name = "askfinder-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+tantivy = "0.27.0"
+thiserror = "2.0.21"
+walkdir = "3.1.1"
