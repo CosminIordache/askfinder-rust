@@ -5,8 +5,8 @@ use askfinder_core::{Database, delete_folder};
 
 use super::index::open_index;
 
+/// Removes a folder from the database and deletes its files from the index.
 pub fn run(path: &Path, data_dir: &Path) -> Result<()> {
-    // If the folder no longer exists on disk, use the path as given so it can still be removed.
     let folder = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
 
     let db = Database::open(&data_dir.join("askfinder.db"))?;

@@ -5,6 +5,7 @@ use askfinder_core::search;
 
 use super::index::open_index;
 
+/// Searches the index and prints one result per line: name and path.
 pub fn run(query: &str, limit: usize, data_dir: &Path) -> Result<()> {
     let index = open_index(data_dir)?;
     let hits = search(&index, query, limit)?;

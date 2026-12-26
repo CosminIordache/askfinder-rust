@@ -1,8 +1,9 @@
 use std::path::Path;
 
 use anyhow::{Context, Result, bail};
-use askfinder_core::{Database, Index, index_files, open_or_create, scan};
+use askfinder_core::{Database, Index, open_or_create, scan, sync_folder};
 
+/// Syncs a folder with the index and saves it in the database.
 pub fn run(path: &Path, data_dir: &Path) -> Result<()> {
     let folder = path
         .canonicalize()
@@ -11,17 +12,17 @@ pub fn run(path: &Path, data_dir: &Path) -> Result<()> {
         bail!("{} is not a folder", folder.display());
     }
 
+    let index = open_index(data_dir)?;
+    index_folder(&index, &folder)?;
+
     let db = Database::open(&data_dir.join("askfinder.db"))?;
     if db.add_folder(&folder)? {
         println!("Folder added: {}", folder.display());
     }
-
-    let index = open_index(data_dir)?;
-    index_folder(&index, &folder)
+    Ok(())
 }
 
-/// Opens the index. If it had to be rebuilt because of a schema change,
-/// every saved folder is indexed again.
+/// Opens the index. If it was rebuilt because of a schema change, re-indexes every saved folder.
 pub fn open_index(data_dir: &Path) -> Result<Index> {
     let (index, rebuilt) = open_or_create(&data_dir.join("index"))?;
 
@@ -38,7 +39,7 @@ pub fn open_index(data_dir: &Path) -> Result<Index> {
     Ok(index)
 }
 
-/// Indexes the files of one folder, replacing what was indexed for it before.
+/// Syncs the index of one folder with the disk and prints a summary plus any warnings.
 pub fn index_folder(index: &Index, folder: &Path) -> Result<()> {
     let scanned = scan(folder)?;
 
@@ -50,10 +51,19 @@ pub fn index_folder(index: &Index, folder: &Path) -> Result<()> {
         );
     }
 
-    let count = index_files(index, folder, &scanned.files)?;
-    println!("{count} files indexed in {}", folder.display());
-    if !scanned.skipped.is_empty() {
-        println!("Paths without access: {} (see warnings above)", scanned.skipped.len());
+    let report = sync_folder(index, folder, &scanned)?;
+    println!(
+        "{}: {} added, {} removed, {} kept (unreadable)",
+        folder.display(),
+        report.added,
+        report.removed,
+        report.kept
+    );
+    for duplicate in &report.duplicates {
+        eprintln!(
+            "Warning: {} shares its name with another indexed file",
+            duplicate.display()
+        );
     }
     Ok(())
 }

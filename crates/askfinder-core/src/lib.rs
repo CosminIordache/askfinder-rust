@@ -7,7 +7,7 @@ mod searcher;
 
 pub use db::Database;
 pub use error::{Error, Result};
-pub use indexer::{delete_folder, index_files, open_or_create};
+pub use indexer::{SyncReport, delete_folder, open_or_create, sync_folder};
 pub use scanner::{ScanResult, Skipped, scan};
 pub use searcher::{Hit, search};
 pub use tantivy::Index;

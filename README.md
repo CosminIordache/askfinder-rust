@@ -48,9 +48,9 @@ crates/
 
 ### Data flow
 
-- **Index:** `index` saves the folder in SQLite, `scan` collects its PDF files, and `index_files` replaces that folder's documents in tantivy.
+- **Index:** `index` saves the folder in SQLite, `scan` collects its PDF files, and `sync_folder` adds new files, removes deleted ones and keeps the files of unreadable subfolders in tantivy.
 - **Remove:** `remove` deletes the folder from SQLite and every document with that `folder` value from tantivy. Other folders are not touched.
-- **Search:** `search` parses the query against `name` and returns the best matches with their paths.
+- **Search:** `search` requires every word to match `search_name` or `search_path`, allowing prefixes and typos, and returns the best matches with their paths.
 
 ## Usage
 
