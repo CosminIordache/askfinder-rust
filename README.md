@@ -43,7 +43,8 @@ crates/
         ├── mod.rs       # `Cli` and subcommands; computes the data directory
         ├── index.rs     # `askf index`: saves a folder and indexes it
         ├── remove.rs    # `askf remove`: unsaves a folder and deletes its documents
-        └── search.rs    # `askf search`: prints the matches
+        ├── search.rs    # `askf search`: prints the matches
+        └── skill.rs     # `askf skill <tool>`: installs the askfinder skill for an AI tool
 ```
 
 ### Data flow
@@ -58,6 +59,7 @@ crates/
 askf index ~/Documents
 askf search "contract" --limit 5
 askf remove ~/Documents
+askf skill claude
 ```
 
 askf works with folders. You add a folder with `index`, and askf indexes every `.pdf` file inside it, including its subfolders. Only the **file names** (without the extension) are searched for now; the contents of the PDFs are not indexed.
@@ -66,9 +68,11 @@ askf works with folders. You add a folder with `index`, and askf indexes every `
 
 **`askf index <path>`** adds the folder to the saved list and indexes its PDF files. If the folder was already saved, it is refreshed: new files are added, and files deleted from disk are removed from the index. Folders or subfolders that cannot be read (for example, without permissions) are reported as warnings.
 
-**`askf search <query> [--limit <n>]`** searches file names and prints each match as `name<TAB>path`. The limit defaults to 10. Matching works on whole words and ignores case and accents: `informe` finds `Informé_Final.pdf`, but `info` does not. A query with several words returns the files that match any of them, ranked by relevance.
+**`askf search <query> [--limit <n>]`** searches file names and prints each match as `name<TAB>path`. The limit defaults to 5. Matching works on whole words and ignores case and accents: `informe` finds `Informé_Final.pdf`, but `info` does not. A query with several words returns the files that match any of them, ranked by relevance.
 
 **`askf remove <path>`** removes the folder from the saved list and deletes its files from the index. Subfolders that were saved on their own stay in the index. You can remove a folder that no longer exists on disk by passing the same path.
+
+**`askf skill <tool>`** installs the askfinder skill for an AI tool, so the assistant knows how to use `askf` to find your files. The only supported tool for now is `claude` (Claude Code), which writes the skill to `~/.claude/skills/askfinder/SKILL.md`. Running it again updates the file to the version included in your `askf` binary.
 
 ## License
  
