@@ -1,6 +1,6 @@
+use crate::error::{Error, Result};
 use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
-use crate::error::{Error, Result};
 
 const SUPPORTED_EXTENSIONS: &[&str] = &["pdf"];
 
@@ -29,8 +29,14 @@ pub fn scan(path: &Path) -> Result<ScanResult> {
             return Err(Error::UnsupportedFile(path));
         }
         return Ok(match path.to_str() {
-            Some(_) => ScanResult { files: vec![path], skipped: vec![] },
-            None => ScanResult { files: vec![], skipped: vec![not_utf8(path)] },
+            Some(_) => ScanResult {
+                files: vec![path],
+                skipped: vec![],
+            },
+            None => ScanResult {
+                files: vec![],
+                skipped: vec![not_utf8(path)],
+            },
         });
     }
 
@@ -70,7 +76,7 @@ fn not_utf8(path: PathBuf) -> Skipped {
 }
 
 /// Returns true if the file extension is listed in `SUPPORTED_EXTENSIONS`.
-fn is_supported(path: &Path) -> bool{
+fn is_supported(path: &Path) -> bool {
     path.extension()
         .and_then(|ext| ext.to_str())
         .is_some_and(|ext| {

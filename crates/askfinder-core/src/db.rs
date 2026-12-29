@@ -1,13 +1,12 @@
-use std::path::{Path, PathBuf};
-use rusqlite::Connection;
 use crate::error::Result;
+use rusqlite::Connection;
+use std::path::{Path, PathBuf};
 
 pub struct Database {
     conn: Connection,
 }
 
 impl Database {
-    
     pub fn open(path: &Path) -> Result<Self> {
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent)?;
@@ -26,9 +25,10 @@ impl Database {
 
     pub fn add_folder(&self, path: &Path) -> Result<bool> {
         let path = path.to_string_lossy();
-        let inserted = self
-            .conn
-            .execute("INSERT OR IGNORE INTO folders (path) VALUES (?1)", [path.as_ref()])?;
+        let inserted = self.conn.execute(
+            "INSERT OR IGNORE INTO folders (path) VALUES (?1)",
+            [path.as_ref()],
+        )?;
         Ok(inserted > 0)
     }
 
@@ -41,7 +41,9 @@ impl Database {
     }
 
     pub fn folders(&self) -> Result<Vec<PathBuf>> {
-        let mut stmt = self.conn.prepare("SELECT path FROM folders ORDER BY path")?;
+        let mut stmt = self
+            .conn
+            .prepare("SELECT path FROM folders ORDER BY path")?;
         let rows = stmt.query_map([], |row| row.get::<_, String>(0))?;
 
         let mut folders = Vec::new();

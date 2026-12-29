@@ -17,6 +17,9 @@ pub fn run(path: &Path, data_dir: &Path) -> Result<()> {
 
     let index = open_index(data_dir)?;
     let deleted = delete_folder(&index, &folder)?;
-    println!("Folder removed: {} ({deleted} files deleted from the index)", folder.display());
+    println!(
+        "Folder removed: {} ({deleted} files deleted from the index)",
+        folder.display()
+    );
     Ok(())
 }

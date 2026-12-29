@@ -1,11 +1,11 @@
+use crate::error::Result;
+use crate::schema::fields_of;
 use std::collections::HashSet;
 use std::path::PathBuf;
 use tantivy::collector::TopDocs;
 use tantivy::query::QueryParser;
 use tantivy::schema::document::Value;
 use tantivy::{Index, TantivyDocument};
-use crate::error::Result;
-use crate::schema::fields_of;
 
 #[derive(Debug, Clone)]
 pub struct Hit {

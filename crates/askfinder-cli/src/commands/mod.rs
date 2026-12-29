@@ -17,15 +17,21 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    Index { path: PathBuf },
-    Remove { path: PathBuf },
+    Index {
+        path: PathBuf,
+    },
+    Remove {
+        path: PathBuf,
+    },
     Search {
         query: String,
 
         #[arg(short, long, default_value_t = 5)]
         limit: usize,
     },
-    Skill { target: skill::Target },
+    Skill {
+        target: skill::Target,
+    },
 }
 
 impl Cli {
