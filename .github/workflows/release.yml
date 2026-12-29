@@ -60,8 +60,14 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v6
-      - name: Install dist
+      - name: Install dist (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
         run: curl --proto '=https' --tlsv1.2 -LsSf "https://github.com/axodotdev/cargo-dist/releases/download/v$DIST_VERSION/cargo-dist-installer.sh" | sh
+      - name: Install dist (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: irm "https://github.com/axodotdev/cargo-dist/releases/download/v$env:DIST_VERSION/cargo-dist-installer.ps1" | iex
       - name: Build
         run: dist build --tag=${{ needs.tag.outputs.tag }} --artifacts=local --target=${{ matrix.target }}
       - uses: actions/upload-artifact@v7
