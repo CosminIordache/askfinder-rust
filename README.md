@@ -60,6 +60,7 @@ askf index ~/Documents
 askf search "contract" --limit 5
 askf remove ~/Documents
 askf skill claude
+askf skill opencode
 ```
 
 askf works with folders. You add a folder with `index`, and askf indexes every `.pdf` file inside it, including its subfolders. Only the **file names** (without the extension) are searched for now; the contents of the PDFs are not indexed.
@@ -72,7 +73,12 @@ askf works with folders. You add a folder with `index`, and askf indexes every `
 
 **`askf remove <path>`** removes the folder from the saved list and deletes its files from the index. Subfolders that were saved on their own stay in the index. You can remove a folder that no longer exists on disk by passing the same path.
 
-**`askf skill <tool>`** installs the askfinder skill for an AI tool, so the assistant knows how to use `askf` to find your files. The only supported tool for now is `claude` (Claude Code), which writes the skill to `~/.claude/skills/askfinder/SKILL.md`. Running it again updates the file to the version included in your `askf` binary.
+**`askf skill <tool>`** installs the askfinder skill for an AI tool, so the assistant knows how to use `askf` to find your files. The supported tools are:
+
+- `claude` (Claude Code): writes `~/.claude/skills/askfinder/SKILL.md`.
+- `opencode` (OpenCode): writes `~/.config/opencode/skills/askfinder/SKILL.md`.
+
+Running it again updates the file to the version included in your `askf` binary.
 
 ## License
  
