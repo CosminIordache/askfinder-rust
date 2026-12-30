@@ -13,7 +13,7 @@ pub struct Hit {
     pub path: PathBuf,
 }
 
-/// Searches names and folders for every word in `query`, allowing prefixes and typos. One hit per path.
+/// Searches file names (not folders) for every word in `query`, allowing prefixes and typos. One hit per path.
 pub fn search(index: &Index, query: &str, limit: usize) -> Result<Vec<Hit>> {
     let fields = fields_of(index)?;
 
@@ -28,11 +28,9 @@ pub fn search(index: &Index, query: &str, limit: usize) -> Result<Vec<Hit>> {
     let reader = index.reader()?;
     let searcher = reader.searcher();
 
-    let mut parser = QueryParser::for_index(index, vec![fields.search_name, fields.search_path]);
+    let mut parser = QueryParser::for_index(index, vec![fields.search_name]);
     parser.set_conjunction_by_default();
-    parser.set_field_boost(fields.search_name, 3.0);
     parser.set_field_fuzzy(fields.search_name, true, 1, true);
-    parser.set_field_fuzzy(fields.search_path, true, 1, true);
     let (query, _parse_errors) = parser.parse_query_lenient(&words);
 
     let top_docs = searcher.search(&query, &TopDocs::with_limit(limit).order_by_score())?;
@@ -61,4 +59,29 @@ pub fn search(index: &Index, query: &str, limit: usize) -> Result<Vec<Hit>> {
     }
 
     Ok(hits)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{open_or_create, scan, sync_folder};
+
+    #[test]
+    fn folder_names_are_not_searched() {
+        let root = std::env::temp_dir().join(format!("askfinder-search-{}", std::process::id()));
+        let docs = root.join("contratos");
+        std::fs::create_dir_all(&docs).unwrap();
+        std::fs::write(docs.join("manual_pasarela.pdf"), "").unwrap();
+
+        let (index, _) = open_or_create(&root.join("index")).unwrap();
+        sync_folder(&index, &docs, &scan(&docs).unwrap()).unwrap();
+        let by_folder = search(&index, "contratos", 10).unwrap();
+        let by_both = search(&index, "manual contratos", 10).unwrap();
+        let by_name = search(&index, "manual", 10).unwrap();
+        std::fs::remove_dir_all(&root).unwrap();
+
+        assert!(by_folder.is_empty());
+        assert!(by_both.is_empty());
+        assert_eq!(by_name.len(), 1);
+    }
 }

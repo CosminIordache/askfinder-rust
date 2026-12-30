@@ -2,6 +2,7 @@ mod index;
 mod remove;
 mod search;
 mod skill;
+mod update;
 
 use std::path::PathBuf;
 
@@ -32,6 +33,7 @@ enum Commands {
     Skill {
         target: skill::Target,
     },
+    Update,
 }
 
 impl Cli {
@@ -43,6 +45,7 @@ impl Cli {
             Commands::Remove { path } => remove::run(&path, &data_dir),
             Commands::Search { query, limit } => search::run(&query, limit, &data_dir),
             Commands::Skill { target } => skill::run(target),
+            Commands::Update => update::run(),
         }
     }
 }

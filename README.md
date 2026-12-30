@@ -24,6 +24,8 @@ curl -LsSf https://github.com/CosminIordache/askfinder-rust/releases/latest/down
 
 Then open a new terminal and run `askf --version`.
 
+To update later, run `askf update`. Version 0.1.0 does not have this command: run the install script once more to get it.
+
 ## Tech stack
  
 - **[Rust](https://www.rust-lang.org)**: the project's language.
@@ -54,7 +56,8 @@ crates/
         ├── index.rs     # `askf index`: saves a folder and indexes it
         ├── remove.rs    # `askf remove`: unsaves a folder and deletes its documents
         ├── search.rs    # `askf search`: prints the matches
-        └── skill.rs     # `askf skill <tool>`: installs the askfinder skill for an AI tool
+        ├── skill.rs     # `askf skill <tool>`: installs the askfinder skill for an AI tool
+        └── update.rs    # `askf update`: installs the latest release
 ```
 
 ## Usage
@@ -65,15 +68,16 @@ askf search "contract" --limit 5
 askf remove ~/Documents
 askf skill claude
 askf skill opencode
+askf update
 ```
 
-askf works with folders. You add a folder with `index`, and askf indexes every `.pdf` file inside it, including its subfolders. Only the **file names** (without the extension) are searched for now; the contents of the PDFs are not indexed.
+askf works with folders. You add a folder with `index`, and askf indexes every `.pdf` file inside it, including its subfolders. Only the **file names** (without the extension) are searched for now; folder names and the contents of the PDFs are not.
 
 ### Commands
 
 **`askf index <path>`** adds the folder to the saved list and indexes its PDF files. If the folder was already saved, it is refreshed: new files are added, and files deleted from disk are removed from the index. Folders or subfolders that cannot be read (for example, without permissions) are reported as warnings.
 
-**`askf search <query> [--limit <n>]`** searches file names and prints each match as `name<TAB>path`. The limit defaults to 5. Matching works on whole words and ignores case and accents: `informe` finds `Informé_Final.pdf`, but `info` does not. A query with several words returns the files that match any of them, ranked by relevance.
+**`askf search <query> [--limit <n>]`** searches file names and prints each match with its path. When the output is not a terminal, or `NO_COLOR` is set, each match is one plain `name<TAB>path` line. The limit defaults to 5. Matching ignores case and accents and allows prefixes and one typo per word: `info` finds `Informé_Final.pdf`. Every word in the query must match.
 
 **`askf remove <path>`** removes the folder from the saved list and deletes its files from the index. Subfolders that were saved on their own stay in the index. You can remove a folder that no longer exists on disk by passing the same path.
 
@@ -83,6 +87,8 @@ askf works with folders. You add a folder with `index`, and askf indexes every `
 - `opencode` (OpenCode): writes `~/.config/opencode/skills/askfinder/SKILL.md`.
 
 Running it again updates the file to the version included in your `askf` binary.
+
+**`askf update`** installs the latest version published on GitHub. It only works if askf was installed with the install script. It is the only command that uses the network.
 
 ## License
  

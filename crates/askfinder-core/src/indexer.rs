@@ -165,7 +165,6 @@ fn add_new_files_to_index(
             fields.name => stem,
             fields.search_name => stem,
             fields.path => path_str,
-            fields.search_path => path_str,
             fields.folder => folder,
         );
         writer.add_document(document)?;

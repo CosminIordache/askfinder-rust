@@ -13,12 +13,10 @@ pub struct Fields {
     /// Tokenized file name: used to search.
     pub search_name: Field,
     pub path: Field,
-    /// Tokenized full path: used to search by folder names.
-    pub search_path: Field,
     pub folder: Field,
 }
 
-/// Defines the index fields. `name` and `path` are exact; `search_name` and `search_path` are tokenized for search.
+/// Defines the index fields. `name` and `path` are exact; only `search_name` is tokenized for search.
 pub fn build_schema() -> Schema {
     let mut builder = Schema::builder();
 
@@ -29,9 +27,8 @@ pub fn build_schema() -> Schema {
     );
 
     builder.add_text_field("name", STRING | STORED);
-    builder.add_text_field("search_name", tokenized.clone());
+    builder.add_text_field("search_name", tokenized);
     builder.add_text_field("path", STRING | STORED);
-    builder.add_text_field("search_path", tokenized);
     builder.add_text_field("folder", STRING | STORED);
 
     builder.build()
@@ -47,7 +44,7 @@ pub fn register_tokenizers(index: &Index) {
     index.tokenizers().register(TOKENIZER_NAME, analyzer);
 }
 
-/// Looks up the index fields by name. Fails if one is missing or if `name` is still tokenized (an outdated index), which makes `open_or_create` rebuild it.
+/// Looks up the index fields by name. Fails if the index is outdated (a field is missing, `name` is still tokenized or it still has `search_path`), which makes `open_or_create` rebuild it.
 pub fn fields_of(index: &Index) -> crate::Result<Fields> {
     let schema = index.schema();
 
@@ -64,6 +61,11 @@ pub fn fields_of(index: &Index) -> crate::Result<Fields> {
         return Err(crate::Error::MissingField("name"));
     }
 
+    // Older indexes also searched by folder names.
+    if schema.get_field("search_path").is_ok() {
+        return Err(crate::Error::OutdatedIndex);
+    }
+
     Ok(Fields {
         name,
         search_name: schema
@@ -72,9 +74,6 @@ pub fn fields_of(index: &Index) -> crate::Result<Fields> {
         path: schema
             .get_field("path")
             .map_err(|_| crate::Error::MissingField("path"))?,
-        search_path: schema
-            .get_field("search_path")
-            .map_err(|_| crate::Error::MissingField("search_path"))?,
         folder: schema
             .get_field("folder")
             .map_err(|_| crate::Error::MissingField("folder"))?,

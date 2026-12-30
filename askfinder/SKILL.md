@@ -5,7 +5,7 @@ description: Find files on the user's computer by name using the local askf comm
 
 # askfinder
 
-`askf` is a local command-line file finder. It indexes folders and searches file names (PDF files only) and folder names. Use it through the shell.
+`askf` is a local command-line file finder. It indexes folders and searches file names only (PDF files), not folder names or contents. Use it through the shell.
 
 ## Commands
 
@@ -13,13 +13,14 @@ description: Find files on the user's computer by name using the local askf comm
 - `askf search <words> --limit <N>` (or `-l <N>`): show up to N results.
 - `askf index <folder>`: sync a folder with the index. It adds new files, removes deleted ones and keeps files it cannot read. Run it again after adding or deleting files.
 - `askf remove <folder>`: remove a folder from the index and from the saved list.
+- `askf update`: update askf to the latest version. Run it only if the user asks.
 
 ## How to search
 
 - Use only the key words from the user's request, without the file extension. Example: for "the Acme invoice from March", search `acme invoice march`.
 - Every word must match, so fewer words give more results. If there are no results, retry with fewer words or a shorter word.
 - Prefixes and small typos work (`alp` finds `alpha`). Matching ignores case and accents.
-- Words also match folder names in the path, so `contratos` finds files inside a `contratos` folder.
+- Folder names are not searched: use words from the file name.
 - Only folders that were indexed can be searched. If the search finds nothing and the user expects a file, check whether its folder was indexed.
 
 ## Rules

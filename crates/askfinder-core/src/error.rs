@@ -17,6 +17,9 @@ pub enum Error {
     #[error("SQLite error: {0}")]
     Sqlite(#[from] rusqlite::Error),
 
+    #[error("The index was created by an older version")]
+    OutdatedIndex,
+
     #[error("Field '{0}' not found in the schema")]
     MissingField(&'static str),
 }
