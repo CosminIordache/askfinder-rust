@@ -78,7 +78,7 @@ dependencies = [
 
 [[package]]
 name = "askfinder-cli"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "anyhow",
  "askfinder-core",
@@ -88,7 +88,7 @@ dependencies = [
 
 [[package]]
 name = "askfinder-core"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "rusqlite",
  "tantivy",

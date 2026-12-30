@@ -14,6 +14,16 @@
  
 The goal is to find the **exact file** you are looking for, even when you have many similar documents, such as contracts from different clients.
  
+## Installation
+
+On Linux or macOS, run this in a terminal:
+
+```sh
+curl -LsSf https://github.com/CosminIordache/askfinder-rust/releases/latest/download/askfinder-cli-installer.sh | sh
+```
+
+Then open a new terminal and run `askf --version`.
+
 ## Tech stack
  
 - **[Rust](https://www.rust-lang.org)**: the project's language.
@@ -46,12 +56,6 @@ crates/
         ├── search.rs    # `askf search`: prints the matches
         └── skill.rs     # `askf skill <tool>`: installs the askfinder skill for an AI tool
 ```
-
-### Data flow
-
-- **Index:** `index` saves the folder in SQLite, `scan` collects its PDF files, and `sync_folder` adds new files, removes deleted ones and keeps the files of unreadable subfolders in tantivy.
-- **Remove:** `remove` deletes the folder from SQLite and every document with that `folder` value from tantivy. Other folders are not touched.
-- **Search:** `search` requires every word to match `search_name` or `search_path`, allowing prefixes and typos, and returns the best matches with their paths.
 
 ## Usage
 
